@@ -5,11 +5,11 @@
    titles live in titles.js; colors and action words come from
    core/climate-trailway.js. This file holds only behavior.
 
-   Flow: the Trailhead (get your bearings, pick your trail) -> stops 1-4
-   along the trail -> the Lodge (visit as many exhibits as you like, then
-   choose which go in your Field Guide at the door) -> the Bulletin Board
-   -> the Field Guide. Everything is on one page. A trail and the
-   exhibits visited can be linked directly: ?spot=green-water,food.
+   Flow: the Trailhead (get your bearings, pick your trail) -> markers 1-4
+   along the trail -> the Climate Pavilion (visit as many exhibits as you
+   like) -> the Return Trail, markers 5-7 -> the Visitor Center (the
+   Bulletin Board and the Field Guide). Everything is on one page. A trail
+   and the exhibits visited can be linked directly: #green-water,food.
    ========================================================================== */
 
 import { COLOR_KEYS, getColor, cssVar, colorValue } from "trailway/climate-trailway.js";
@@ -21,9 +21,9 @@ const { trailhead, shared, topics, trails, exhibits } = await import("./data/adu
 setLabels({ ...shared.sources, say: shared.say, newTab: shared.newTab });
 
 const $ = id => document.getElementById(id);
-/* The trail picked; the exhibit open now; every exhibit visited, in the
-   order visited; and any the reader left out of the Field Guide. */
-const st = { trail: null, exhibit: null, visited: [], noteEx: null };
+/* The trail picked; the exhibit open now; and every exhibit visited, in
+   the order visited. */
+const st = { trail: null, exhibit: null, visited: [] };
 let uid = 0;
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const topicOf = key => topics.topics.find(t => t.key === key);
@@ -45,7 +45,7 @@ const store = {
 };
 /* The first step the reader picked on the Bulletin Board, per trail. */
 const startKey = () => `${st.trail}:start`.toLowerCase();
-const noteKey = key => [st.trail, key === "fit" || key === "place" ? "" : (st.noteEx || st.exhibit), key].filter(Boolean).join(":").toLowerCase();
+const noteKey = key => [st.trail, key === "fit" || key === "place" ? "" : st.exhibit, key].filter(Boolean).join(":").toLowerCase();
 function notesBox(key) {
   const N = shared.notes, k = noteKey(key), saved = store.get(k), id = `note-${++uid}`;
   const works = saved !== null;
@@ -96,7 +96,7 @@ const place = (key, cls, board) => `<li class="stop place ${cls}" id="${key}">
 
 /* ---------- Static parts: the header, footer, and Trailhead ---------- */
 
-/* The "a Kinfeather project" tag and the footer tie the Trail to its
+/* The "from Elroy Project" tag and the footer tie the Trail to its
    owner. The footer is the one every page shares (core/site-foot.js).
    "Preview": while readers test the Trail, a tag beside the by-line links
    to the feedback section above the footer. Remove `preview` from the
@@ -270,8 +270,8 @@ function routeStrip() {
 }
 
 /* The progress bar: once a trail is picked and the reader is past the
-   Visitor Center, a slim bar stays at the top of the screen. It shows the
-   loop in order, from the Visitor Center back to the Visitor Center,
+   Trailhead, a slim bar stays at the top of the screen. It shows the
+   loop in order, from the Trailhead to the Visitor Center,
    marks where the reader is, fills a dot for each trail stop opened, and
    counts the exhibits visited. Each place is a button that goes there. */
 const PLACES_IN_ORDER = ["trailhead", "trail", "lodge", "back", "finish"];
@@ -489,7 +489,7 @@ function exhibitParts(E, c, tp) {
   return parts;
 }
 
-/* Stop 5, the Climate Pavilion: "Climate Change: Reality" at the door,
+/* The Climate Pavilion: "Climate Realities" at the door,
    then the exhibits. Its cards are its rooms, a floor plan you can click.
    The door signs are only a picture; screen readers skip them. */
 function renderLodge() {
@@ -505,7 +505,7 @@ function renderLodge() {
     <span class="opt-icon" aria-hidden="true">${icon(x.icon)}</span>${st.exhibit === x.key ? `<span class="here" aria-hidden="true">${fmt(shared.map.here)}</span>` : ""}
     <span><span class="oname">${fmt(x.name)}</span><span class="odesc">${examples(x)}</span>${st.visited.includes(x.key) && st.exhibit !== x.key ? visitedMark : ""}</span></button></li>`).join("");
 
-  /* The open exhibit: a room in the Lodge, with its own sign (its name
+  /* The open exhibit: a room in the Pavilion, with its own sign (its name
      and what it covers), a one-line promise, then its parts. */
   const open = tp ? `<section class="exhibit-open" id="exhibitOpen" aria-label="${fmt(exhibitName(tp))}">
     <div class="room-sign"><div class="text"><p class="room-title">${fmt(exhibitName(tp))}</p>
@@ -522,10 +522,10 @@ function renderLodge() {
       ${open}</div></div></li>`;
 }
 
-/* ---------- The way back: stops 6 to 8 ---------- */
+/* ---------- The Return Trail: markers 5 to 7 ---------- */
 
-/* Stop 6 is the trail's own story; stops 7 and 8 are the same for every
-   trail, and work for any topic and any number of exhibits. */
+/* Marker 5 is the trail's own story; markers 6 and 7 are the same for
+   every trail, and work for any topic and any number of exhibits. */
 function renderBack() {
   const ol = $("backStops");
   if (!st.trail) { ol.innerHTML = ""; return; }

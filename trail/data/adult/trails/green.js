@@ -5,7 +5,7 @@
    Adult pack: grade 9 reading level or lower. */
 
 const FEMA = { title: "FEMA PrepTalks: Daniel Aldrich, Social Capital in Disaster Mitigation and Recovery", url: "https://fema.gov/sites/default/files/documents/fema_preptalks_aldrich_discussion-guide.pdf", archive: "https://web.archive.org/web/2026/https://fema.gov/sites/default/files/documents/fema_preptalks_aldrich_discussion-guide.pdf" };
-const PROSPECT = { title: "Casey Sanchez, \"Gulf Coast Notebook,\" The American Prospect, February 2009", url: "https://prospect.org/2009/02/17/gulf-coast-notebook/" };
+const PROSPECT = { title: "Casey Sanchez, \"Gulf Coast Notebook,\" The American Prospect, February 2009", url: "https://prospect.org/2009/02/17/gulf-coast-notebook/", archive: "https://web.archive.org/web/2026/https://prospect.org/2009/02/17/gulf-coast-notebook/" };
 
 export default {
   key: "Green",

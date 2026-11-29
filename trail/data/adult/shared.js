@@ -5,7 +5,7 @@
    {words}, {exhibit}, {exhibitName}, and {lower}.
    Adult pack: grade 9 reading level or lower. */
 
-const PEW = { title: "Pew Research Center, 2018", url: "https://www.pewresearch.org/politics/2018/04/26/10-political-engagement-knowledge-and-the-midterms/" };
+const PEW = { title: "Pew Research Center, 2018", url: "https://www.pewresearch.org/politics/2018/04/26/10-political-engagement-knowledge-and-the-midterms/", archive: "https://web.archive.org/web/2026/https://www.pewresearch.org/politics/2018/04/26/10-political-engagement-knowledge-and-the-midterms/" };
 const NCA5_OVERVIEW = { title: "Fifth National Climate Assessment, Ch. 1: Overview, 2023", url: "https://toolkit.climate.gov/NCA5_Ch1_Overview", web: "https://nca5.climate.us/", archive: "https://web.archive.org/web/2026/https://toolkit.climate.gov/NCA5_Ch1_Overview" };
 const NCA5_TRENDS = { title: "Fifth National Climate Assessment, Ch. 2: Climate Trends, 2023", url: "https://toolkit.climate.gov/NCA5_Ch2_Climate-Trends", web: "https://nca5.climate.us/chapter/2", archive: "https://web.archive.org/web/2026/https://toolkit.climate.gov/NCA5_Ch2_Climate-Trends" };
 const NCA5_MITIGATION = { title: "Fifth National Climate Assessment, Ch. 32: Mitigation, 2023", url: "https://toolkit.climate.gov/NCA5_Ch32_Mitigation", web: "https://nca5.climate.us/chapter/32", archive: "https://web.archive.org/web/2026/https://toolkit.climate.gov/NCA5_Ch32_Mitigation" };
@@ -72,21 +72,21 @@ export default {
     ahead: "Pick an exhibit below to learn how climate change shows up in one part of life."
   },
 
-  /* The tag under the title and the footer. The Climate Trailway is a project of
-     Kinfeather (Kinfeather LLC), whose legal pages live on kinfeather.com.
+  /* The tag under the title and the footer. The Climate Trailway is run by
+     Elroy Project (Elroy Project LLC), whose legal pages live on elroyproject.com.
      In `by`, {owner} becomes a link. */
   site: {
-    owner: { name: "Kinfeather", url: "https://kinfeather.com" },
+    owner: { name: "Elroy Project", url: "https://elroyproject.com" },
     /* The legal links and the owner line live in the footer every page
        shares: core/site-foot.js. */
-    /* The small tag under the title, linking to Kinfeather. */
-    by: "a {owner} project",
+    /* The small tag under the title, linking to Elroy Project. */
+    by: "from {owner}",
     /* While readers test it: a small tag beside that line, linking
-       to one line in the footer that asks for feedback by email. */
-    preview: { tag: "Preview", line: "The Climate Trailway is currently in preview. Tell us what works and what doesn't:", email: "trailmap@kinfeather.com", subject: "Climate Trailway feedback" }
+       to the preview feedback section above the footer. */
+    preview: { tag: "Preview" }
   },
 
-  /* The park map at the Visitor Center: a picture of the places above, for
+  /* The park map at the Trailhead: a picture of the places above, for
      getting your bearings. Screen readers skip it; the route strip under
      it says the same in words, and marks where you are. */
   map: { here: "You are here", lake: "Lake", north: "N",
@@ -204,7 +204,7 @@ export default {
     title: "Your Field Guide",
     /* The cover: the brand, the title, and the reader's trail. */
     brand: "Climate Trailway",
-    by: "a Kinfeather project",
+    by: "from Elroy Project",
     trailLine: "{trail} Trail · {action}",
     safety: "Put your own safety first. In an emergency, follow official alerts and call 911.",
     yours: "Your trail",
@@ -231,7 +231,7 @@ export default {
     back: { label: "Back to the Climate Pavilion", hint: "Visit more exhibits. Each one you visit adds its pages to your Field Guide." },
     /* The last lines of the Field Guide. */
     comeBack: "Come back to your trail anytime:",
-    footBrand: "The Climate Trailway is a project of Kinfeather. Free and open to everyone.",
+    footBrand: "The Climate Trailway is run by Elroy Project. Free and open to everyone.",
     /* At the foot of every printed page. */
     pageFoot: "Your Field Guide · Climate Trailway",
     /* The downloaded file's name. */
@@ -324,7 +324,7 @@ export default {
      and asks whether it worked. Preview feedback sits below the trail
      and asks how the trail itself could be better. */
   feedback: {
-    to: "trailmap@kinfeather.com",
+    to: "trailmap@elroyproject.com",
     includes: "Your feedback email will include the name of your trail and the exhibits you visited, but not your personal notes.",
     copy: "Copy it",
     privacy: "The button should open your own email app. If it doesn't, copy your answers and email them to {to}.",
@@ -334,8 +334,8 @@ export default {
       text: "Three quick questions. Your answers show whether the trail does its job.",
       subject: "Climate Trailway: before you go",
       questions: [
-        { key: "before", ask: "Before today, did you see a place for yourself in climate action?", options: ["No", "A little", "Yes"] },
-        { key: "now", ask: "Do you see a place for yourself now?", options: ["No", "A little", "Yes"] },
+        { key: "before", ask: "Before today, did you feel there was a place for you in climate action?", options: ["No", "A little", "Yes"] },
+        { key: "now", ask: "Do you feel there's a place for you now?", options: ["No", "A little", "Yes"] },
         { key: "fit", ask: "Did you find a trail - a way of helping - that fits you?", options: ["Yes", "Partly", "Not yet"] }
       ],
       send: "Send my answers"
@@ -385,8 +385,8 @@ export default {
     title: "Come back to this spot anytime",
     text: "This link brings you back to your trail and the exhibits you've visited. Save it however you like.",
     /* Share opens the device's own share menu, where it has one. Email
-       opens the reader's own email app; nothing goes through Climate
-       Color. */
+       opens the reader's own email app; nothing goes through Elroy
+       Project. */
     share: "Share",
     email: "Email it to me",
     emailSubject: "My spot on the Climate Trailway",

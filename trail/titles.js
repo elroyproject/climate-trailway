@@ -11,7 +11,7 @@
    ========================================================================== */
 
 export const TITLES = {
-  /* The Visitor Center, on arrival */
+  /* The Trailhead, on arrival */
   how:         "Get your bearings",
   pickTrail:   "Pick your trail",
 

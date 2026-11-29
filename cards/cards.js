@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CLIMATE COLOR CARDS: builds the deck from the Trail's own data
+   ELROY PROJECT CARDS: builds the deck from the Trail's own data
    ==========================================================================
    Nothing here is written twice. Each card reads from the same files the
    Trail does:
@@ -49,7 +49,7 @@ function actionCard(a, tag = "p") {
     <${tag} class="card-name">${esc(a.word)}</${tag}>
     <p class="card-line">${esc(a.phrase)}</p>
     <div class="card-box"><p class="box-label">For example</p><p>${esc(a.example)}</p></div>
-    <p class="card-foot">Climate Color</p>
+    <p class="card-foot">Elroy Project</p>
   </div>
 </div>`;
 }
@@ -71,7 +71,7 @@ const BARS = `<span class="bars" aria-hidden="true">${COLOR_KEYS.map(k => `<span
 
 function backCard() {
   return `<div class="card back">
-  <p class="back-name">Climate Color</p>
+  <p class="back-name">Elroy Project</p>
   ${BARS}
   <p class="back-line">Community care is climate care.</p>
   <p class="back-url">climatetrailway.com/trail</p>
@@ -162,4 +162,4 @@ buildSheet();
 $("withBacks").addEventListener("change", buildSheet);
 $("printBtn").addEventListener("click", () => window.print());
 
-renderSiteFoot($("siteFoot"), "", { name: "Climate Color" });
+renderSiteFoot($("siteFoot"), "", { name: "Elroy Project Cards" });

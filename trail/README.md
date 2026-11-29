@@ -1,6 +1,6 @@
 # The Climate Trailway
 
-A learning trail into the climate movement, from Kinfeather, laid out
+A learning trail into the climate movement, from Elroy Project, laid out
 like a state park:
 
 1. **Trailhead:** get your bearings and pick a way of helping. Each one
@@ -43,8 +43,8 @@ load from `/core/`.
 
 ## Owner
 
-The Climate Trailway is a project of Kinfeather (Kinfeather LLC). Its Terms,
-Privacy, and Accessibility pages live on kinfeather.com.
+The Climate Trailway is run by Elroy Project (Elroy Project LLC). Its Terms,
+Privacy, and Accessibility pages live on elroyproject.com.
 
 ## Links
 
