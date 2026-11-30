@@ -2,7 +2,7 @@
    ELROY PROJECT CARDS: styles
    ==========================================================================
    The page's frame, header, footer, and green buttons come from
-   core/atlas.css. This file holds the cards and the page around them.
+   the core's atlas.css. This file holds the cards and the page around them.
 
    Every size on a card is in em, so one font size scales the whole card:
    15px on screen makes the 300 x 420 card from the design canvas, and
@@ -181,7 +181,7 @@ main section > p {
 .color-blue   { --suit: var(--blue-color);   --suit-text: var(--blue-text);   --suit-tint: var(--blue-tint-1); }
 .color-indigo { --suit: var(--indigo-color); --suit-text: var(--indigo-text); --suit-tint: var(--indigo-tint-1); }
 
-/* The text on each color's band: black or white, per core/climate-trailway.js. */
+/* The text on each color's band: black or white, per the Elroy Project core (colors.js). */
 .action .label-black {
   color: var(--text-primary);
 }

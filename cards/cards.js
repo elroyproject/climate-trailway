@@ -3,15 +3,17 @@
    ==========================================================================
    Nothing here is written twice. Each card reads from the same files the
    Trail does:
-     action cards  core/climate-trailway.js (color, archetype) and each
+     action cards  the Elroy Project core (color, archetype) and each
                    trail's "Three typical actions" (word, phrase, example)
      topic cards   trail/data/adult/topics.js (name, icon, teaser, source)
      pair answers  each exhibit's "work" lines, one per trail and action
    So a change in the Trail reaches the cards on the next page load.
    ========================================================================== */
 
-import { COLOR_KEYS, getColor } from "trailway/climate-trailway.js";
-import { renderSiteFoot } from "trailway/site-foot.js";
+import { COLOR_KEYS, getColor, OWNER, renderSiteFoot } from "../elroy-core.js";
+import { addIcons } from "../trail/icons.js";
+
+addIcons();
 import { topics, trails, exhibits } from "../trail/data/adult/index.js";
 
 const $ = id => document.getElementById(id);
@@ -49,7 +51,7 @@ function actionCard(a, tag = "p") {
     <${tag} class="card-name">${esc(a.word)}</${tag}>
     <p class="card-line">${esc(a.phrase)}</p>
     <div class="card-box"><p class="box-label">For example</p><p>${esc(a.example)}</p></div>
-    <p class="card-foot">Elroy Project</p>
+    <p class="card-foot">${OWNER.name}</p>
   </div>
 </div>`;
 }
@@ -71,7 +73,7 @@ const BARS = `<span class="bars" aria-hidden="true">${COLOR_KEYS.map(k => `<span
 
 function backCard() {
   return `<div class="card back">
-  <p class="back-name">Elroy Project</p>
+  <p class="back-name">${OWNER.name}</p>
   ${BARS}
   <p class="back-line">Community care is climate care.</p>
   <p class="back-url">climatetrailway.com/trail</p>
