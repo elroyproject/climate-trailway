@@ -72,13 +72,11 @@ export default {
     ahead: "Pick an exhibit below to learn how climate change shows up in one part of life."
   },
 
-  /* The tag under the title and the footer. The Climate Trailway is run by
-     Elroy Project (Elroy Project LLC), whose legal pages live on elroyproject.com.
-     In `by`, {owner} becomes a link. */
+  /* The tag under the title and the footer. The owner (Elroy Project), its
+     legal links, the footer's words, and the Trail's own name come from
+     the Elroy Project core. In `by`, {owner} becomes a link to the
+     owner. */
   site: {
-    owner: { name: "Elroy Project", url: "https://elroyproject.com" },
-    /* The legal links and the owner line live in the footer every page
-       shares: core/site-foot.js. */
     /* The small tag under the title, linking to Elroy Project. */
     by: "from {owner}",
     /* While readers test it: a small tag beside that line, linking
@@ -204,7 +202,8 @@ export default {
     title: "Your Field Guide",
     /* The cover: the brand, the title, and the reader's trail. */
     brand: "Climate Trailway",
-    by: "from Elroy Project",
+    /* {owner} becomes the owner's name, from the Elroy Project core. */
+    by: "from {owner}",
     trailLine: "{trail} Trail · {action}",
     safety: "Put your own safety first. In an emergency, follow official alerts and call 911.",
     yours: "Your trail",
@@ -231,7 +230,7 @@ export default {
     back: { label: "Back to the Climate Pavilion", hint: "Visit more exhibits. Each one you visit adds its pages to your Field Guide." },
     /* The last lines of the Field Guide. */
     comeBack: "Come back to your trail anytime:",
-    footBrand: "The Climate Trailway is run by Elroy Project. Free and open to everyone.",
+    footBrand: "The Climate Trailway is run by {owner}. Free and open to everyone.",
     /* At the foot of every printed page. */
     pageFoot: "Your Field Guide · Climate Trailway",
     /* The downloaded file's name. */
