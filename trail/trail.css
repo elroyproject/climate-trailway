@@ -1,7 +1,7 @@
 /* ==========================================================================
    THE CLIMATE TRAILWAY: layout only. Brand colors, type, the page
    header, pills, the page frame (the margins), and the footer come from
-   core/atlas.css. Everything is left-aligned and reading text stops at
+   the core's atlas.css. Everything is left-aligned and reading text stops at
    about 44rem.
 
    How the page is put together:
@@ -23,7 +23,7 @@
     --park: var(--green-color);        /* the park's own green: the Trailhead */
     --park-tint: var(--green-tint-1);
     /* The reader's trail. Green until a trail is picked; then trail.js
-       sets all five from the picked color (core/atlas.css tokens). */
+       sets all five from the picked color (the core's atlas.css tokens). */
     --trail: var(--green-color);       /* the trail line and its stops */
     --trail-text: var(--green-text);   /* the trail's color, as readable text */
     --trail-tint: var(--green-tint-1);
@@ -105,7 +105,7 @@ html {
     scroll-margin-top: 1rem;
 }
 
-/* Its own site: core/atlas.css hides the scroll bar; the Trail is long,
+/* Its own site: the core's atlas.css hides the scroll bar; the Trail is long,
    so it shows one. */
 html,
 body {
@@ -149,20 +149,10 @@ html.loading .site-foot {
     color: var(--park);
 }
 
-/* "from Elroy Project": a small tag under the title. */
+/* "from Elroy Project": a small tag under the title. Its look comes from
+   the core; the Trail sets its spacing. */
 .page-header .by {
     margin: -0.2rem 0 1rem;
-    font-size: 0.95rem;
-    color: var(--text-secondary);
-}
-
-.page-header .by a {
-    color: var(--text-secondary);
-    text-decoration: none;
-}
-
-.page-header .by a:hover {
-    text-decoration: underline;
 }
 
 /* "Preview": a small tag beside that line, linking to the feedback line

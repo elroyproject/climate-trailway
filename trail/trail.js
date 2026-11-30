@@ -2,8 +2,9 @@
    THE TRAIL MAP: the renderer
    ==========================================================================
    Reads a content pack and draws the page. All words live in data/; all
-   titles live in titles.js; colors and action words come from
-   core/climate-trailway.js. This file holds only behavior.
+   titles live in titles.js; colors, action words, and the owner come from
+   the Elroy Project core (../elroy-core.js). This file holds only
+   behavior.
 
    Flow: the Trailhead (get your bearings, pick your trail) -> markers 1-4
    along the trail -> the Climate Pavilion (visit as many exhibits as you
@@ -12,10 +13,12 @@
    and the exhibits visited can be linked directly: #green-water,food.
    ========================================================================== */
 
-import { COLOR_KEYS, getColor, cssVar, colorValue } from "trailway/climate-trailway.js";
-import { renderSiteFoot } from "trailway/site-foot.js";
+import { COLOR_KEYS, getColor, cssVar, colorValue, ownerLink, renderSiteFoot, OWNER, PROJECTS } from "../elroy-core.js";
 import { TITLES, TRAIL_ORDER, EXHIBIT_ORDER, BACK_ORDER } from "./titles.js";
 import { renderStop, renderBlocks, fmt, icon, setLabels } from "./exhibits.js";
+import { addIcons } from "./icons.js";
+
+addIcons();
 
 const { trailhead, shared, topics, trails, exhibits } = await import("./data/adult/index.js");
 setLabels({ ...shared.sources, say: shared.say, newTab: shared.newTab });
@@ -97,16 +100,17 @@ const place = (key, cls, board) => `<li class="stop place ${cls}" id="${key}">
 /* ---------- Static parts: the header, footer, and Trailhead ---------- */
 
 /* The "from Elroy Project" tag and the footer tie the Trail to its
-   owner. The footer is the one every page shares (core/site-foot.js).
+   owner. The owner and the footer come from the core, so the Trail never
+   types the owner's name itself.
    "Preview": while readers test the Trail, a tag beside the by-line links
    to the feedback section above the footer. Remove `preview` from the
    content pack to take the tag away. */
 const SB = shared.site, PV = SB.preview;
-const byLine = fmt(SB.by).replace("{owner}", `<a href="${SB.owner.url}">${fmt(SB.owner.name)}</a>`);
+const byLine = fmt(SB.by).replace("{owner}", ownerLink());
 $("by").innerHTML = `${byLine}${PV ? ` <a class="preview-tag" href="#feedback">${fmt(PV.tag)}</a>` : ""}`;
 /* The feedback section sits between the trail and the footer (see
    renderFeedback); the "Preview" tag jumps to it. */
-renderSiteFoot($("siteFoot"), "", { extra: trailhead.footnote });
+renderSiteFoot($("siteFoot"), "", { name: PROJECTS.trailway.name, extra: trailhead.footnote });
 
 document.title = trailhead.title;
 $("title").textContent = trailhead.title;
@@ -706,7 +710,7 @@ function keepsakeHTML() {
   const band = COLOR_KEYS.map(k => `<i style="background:var(--${k.toLowerCase()}-color)"></i>`).join("");
   const html = `<header class="ks-cover">
       <div class="ks-band" aria-hidden="true">${band}</div>
-      <p class="ks-brand"><span class="ks-wordmark">${fmt(G.brand)}</span> <span class="ks-by">${fmt(G.by)}</span></p>
+      <p class="ks-brand"><span class="ks-wordmark">${fmt(G.brand)}</span> <span class="ks-by">${fmt(G.by.replace("{owner}", OWNER.name))}</span></p>
       <h1>${fmt(G.title)}</h1>
       <p class="ks-trail"><span class="ks-blaze" aria-hidden="true"></span>${fmt(fill(G.trailLine, c))}</p>
       <p class="ks-safety">${fmt(G.safety)}</p></header>
@@ -723,7 +727,7 @@ function keepsakeHTML() {
     <section><h2>${fmt(G.story)}</h2>${renderBlocks(t.story.blocks, ctx)}</section>
     <section><h2>${fmt(G.helpers)}</h2>${renderBlocks([{ ways: true }], ctx)}</section>
     <footer class="ks-foot"><div class="ks-band" aria-hidden="true">${band}</div>
-      <p>${fmt(G.comeBack)} <a href="${spotUrl()}">${spotUrl()}</a></p><p>${fmt(G.footBrand)} climatetrailway.com</p></footer>`;
+      <p>${fmt(G.comeBack)} <a href="${spotUrl()}">${spotUrl()}</a></p><p>${fmt(G.footBrand.replace("{owner}", OWNER.name))} climatetrailway.com</p></footer>`;
   /* On paper, a link can't be followed: each one prints its address, and
      the "opens a new site" notes go away. */
   const short = u => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
@@ -733,7 +737,7 @@ function keepsakeHTML() {
 }
 
 /* The trail line, markers, and "your trail" touches take the picked
-   trail's color, from the shared tokens in core/atlas.css. Text on that
+   trail's color, from the shared tokens in the core's atlas.css. Text on that
    color follows each color's `label` in the shared core, so Yellow and
    Orange get dark numbers. With no trail picked, trail.css's green
    defaults apply. */
@@ -813,7 +817,7 @@ function printGuide() {
 
 /* The Field Guide's look: one set of styles for printing and for the
    downloaded file, so both come out the same. Colors are the core's own,
-   read live from core/atlas.css and written in, so the downloaded file
+   read live from the core's atlas.css and written in, so the downloaded file
    keeps them with no connection. */
 const KEEPSAKE_STYLE = `
 .keepsake{color:#212121;font:11pt/1.5 'Varela Round',system-ui,sans-serif;max-width:7in;margin:0 auto}
