@@ -7,7 +7,7 @@ the climate too. Community care is climate care. Six colors, each with an
 archetype (like the Connector or the Navigator) and three words for how it
 helps, sit at the center of the trail.
 
-The Climate Trailway is run by **Elroy Project** (Elroy Project LLC). Its Terms,
+The Climate Trailway is run by the **Elroy Project** (Elroy Project LLC). Its Terms,
 Privacy, and Accessibility pages live on elroyproject.com.
 
 * **Creator:** Heather Succio
@@ -36,17 +36,6 @@ GitHub to serve every file as it is.
 
 The Trail stays at /trail/ on purpose: its saved-spot links
 (climatetrailway.com/trail/#green-water) depend on that address.
-
-Old addresses keep working once they forward to /trail/ at the
-registrar: climatecolor.com (the site's address until October 2026),
-stewardshiptrail.com, and trailmap.climatecolor.com. The one-line
-pages in `terms/`, `privacy/`, and `accessibility/` forward to
-elroyproject.com. Links to retired pages land on the 404 page, which points
-to the Trail.
-
-Until October 2026, the site also held a home page, the Climate Color
-Wheel, and the Climate Color Directory. They retired when the site became
-the Trail alone, and the earlier repository is archived as a record.
 
 ## Where everything lives
 
@@ -109,7 +98,7 @@ Then visit `http://localhost:8000/trail/`.
 
 Looking to facilitate Climate Trailway workshops, run team assessment cohorts, or access enterprise L&D tools for your organization?
 
-We offer workshops, facilitated team mapping, B2B toolkits, and organizational resources through Elroy Project. Visit [elroyproject.com](https://elroyproject.com) or reach out to **climatecolor@elroyproject.com** to learn more.
+We offer workshops, facilitated team mapping, B2B toolkits, and organizational resources through Elroy Project. Visit [elroyproject.com](https://elroyproject.com) or reach out to **heather@elroyproject.com** to learn more.
 
 ---
 
