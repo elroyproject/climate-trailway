@@ -1,19 +1,90 @@
 <!doctype html>
-<!-- climatetrailway.com: forwards to the Climate Trailway, the site's one
-     experience. The Trail lives at /trail/, so its saved-spot links
-     (/trail/#green-water) keep working. -->
+<!-- ==========================================================================
+     ELROY PROJECT CARDS
+     ==========================================================================
+     The starter pack of the Elroy Project card deck: 18 action cards and
+     9 topic cards, a way to draw a pair, and a print sheet to cut out.
+     cards.js builds every card from the Trail's own data (trail/data/),
+     so the cards and the Trail always say the same thing. This file
+     holds only the page shell and the topic icons.
+     Not listed in search engines or linked from the site yet: it's a
+     working page, at climatetrailway.com/cards/.
+     ========================================================================== -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; object-src 'none'; base-uri 'self'">
-<meta http-equiv="refresh" content="0; url=/trail/">
-<link rel="canonical" href="https://climatetrailway.com/trail/">
-<title>Climate Trailway</title>
+<!-- Content Security Policy: code, styles, fonts, and images may come
+     only from this site, the Elroy Project core, and Google Fonts. There
+     are no inline scripts, so no fingerprints to keep up to date. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://core.elroyproject.com; style-src 'self' https://core.elroyproject.com https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<!-- Kept out of search results until the deck is ready to share. -->
+<meta name="robots" content="noindex">
+<title>Elroy Project Cards</title>
 <link rel="icon" type="image/png" sizes="32x32" href="/trail/images/favicon-32.png">
-<link rel="stylesheet" href="/core/atlas.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ADLaM+Display&family=Varela+Round&display=swap" rel="stylesheet">
+<!-- The Elroy Project core's look, then the cards' own. The core's code
+     comes in through elroy-core.js, at the top of this repository. -->
+<link rel="stylesheet" href="https://core.elroyproject.com/v1/atlas.css">
+<link rel="stylesheet" href="cards.css">
 </head>
 <body>
-<p class="moved"><a href="/trail/">Go to the Climate Trailway</a></p>
+<!-- The icons come from the Trail's icon set (trail/icons.js); cards.js
+     adds it to the page. -->
+
+<header class="page-header">
+  <h1>Elroy Project Cards</h1>
+  <p>The starter pack: 18 action cards, one for each way of helping, and 9 topic cards, one for each part of daily life in the Climate Pavilion.</p>
+</header>
+
+<main>
+  <noscript><p>The cards are built by a script. Turn on JavaScript to use this page.</p></noscript>
+
+  <section class="draw" aria-labelledby="drawTitle">
+    <h2 id="drawTitle">Draw a pair</h2>
+    <p>One action and one topic. How could you put that pair to work close to home?</p>
+    <div class="pair">
+      <div class="flip" id="flipAction"></div>
+      <p class="plus" aria-hidden="true">+</p>
+      <div class="flip" id="flipTopic"></div>
+    </div>
+    <button type="button" class="go" id="drawBtn">Draw a pair</button>
+    <div class="idea" id="idea" aria-live="polite"></div>
+  </section>
+
+  <section aria-labelledby="actionsTitle">
+    <h2 id="actionsTitle">Action cards</h2>
+    <p>Six colors, three actions each. Every card is something people already do for each other.</p>
+    <ul class="deck" id="actionDeck"></ul>
+  </section>
+
+  <section aria-labelledby="topicsTitle">
+    <h2 id="topicsTitle">Topic cards</h2>
+    <p>One for each exhibit in the Climate Pavilion, in the Pavilion's teal.</p>
+    <ul class="deck" id="topicDeck"></ul>
+  </section>
+
+  <section aria-labelledby="backTitle">
+    <h2 id="backTitle">Card back</h2>
+    <p>One back for every card.</p>
+    <div class="deck" id="backDeck"></div>
+  </section>
+
+  <section class="print-set" aria-labelledby="printTitle">
+    <h2 id="printTitle">Print a set</h2>
+    <p>Prints on letter paper at playing-card size (2.5 &times; 3.5 inches), nine cards to a page, with lines to cut along. Print at 100% scale, not "fit to page."</p>
+    <p class="check"><input type="checkbox" id="withBacks"> <label for="withBacks">Add a page of card backs after each page of cards, for two-sided printing</label></p>
+    <button type="button" class="go" id="printBtn">Print the cards</button>
+  </section>
+</main>
+
+<footer class="site-foot" id="siteFoot"></footer>
+
+<!-- The print sheet: filled by cards.js, shown only when printing. -->
+<div class="sheet" id="sheet"></div>
+
+<script type="module" src="cards.js"></script>
 </body>
 </html>
