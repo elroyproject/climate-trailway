@@ -1,12 +1,6 @@
 # Climate Trailway
 > Find your way into the climate movement.
 
-The Climate Trailway helps people find their **way of helping**: the
-strengths they already use to care for their communities, and can use for
-the climate too. Community care is climate care. Six colors, each with an
-archetype (like the Connector or the Navigator) and three words for how it
-helps, sit at the center of the trail.
-
 The Climate Trailway is run by the **Elroy Project** (Elroy Project LLC). Its Terms,
 Privacy, and Accessibility pages live on elroyproject.com.
 
@@ -22,7 +16,7 @@ This repository is the whole site at **https://climatetrailway.com**: the
 Readers start at the Trailhead and pick a way of helping (one of six
 trails), follow markers 1 to 4 on their trail to the Climate Pavilion,
 take the shared Return Trail (markers 5 to 7) to bring it close to home,
-and end at the Visitor Center to choose a first step and take home a
+and end at the Visitor Center to choose a first step and receive a
 Field Guide. GitHub Pages serves it from the main
 branch, at the top level; `CNAME` holds the address and `.nojekyll` tells
 GitHub to serve every file as it is.
