@@ -16,8 +16,9 @@ export const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 export const icon = (id, cls = "") => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
 
 /* Words the renderer needs from the content pack: the archived, web, and
-   official source labels, the lead-in above words to say, and what
-   screen readers hear for a link that opens a new tab. */
+   official source labels, the lead-in above words to say, what screen
+   readers hear for a link that opens a new tab, and the small words in
+   shared.ui (Open, Close, Next, Source, opens a new site). */
 let L = {};
 export const setLabels = labels => { L = labels; };
 
@@ -33,7 +34,7 @@ const ext = (url, name) =>
 const source = s => s.web
   ? `${ext(s.web, `${s.title}, ${L.web}`)} <span class="archived">(${ext(s.url, L.official)}${s.archive ? ` · ${ext(s.archive, L.archived)}` : ""})</span>`
   : ext(s.url, s.title) + (s.archive ? ` <span class="archived">(${ext(s.archive, L.archived)})</span>` : "");
-const sources = list => `<p class="cite">Source${list.length > 1 ? "s" : ""}: ${list.map(source).join(" · ")}</p>`;
+const sources = list => `<p class="cite">${fmt(list.length > 1 ? L.sources : L.source)}: ${list.map(source).join(" · ")}</p>`;
 const check = inner => `<label class="check"><input type="checkbox"><span>${inner}</span></label>`;
 
 /* One renderer per block type. `ctx` carries what a block may need from
@@ -60,7 +61,7 @@ const BLOCKS = {
     t.items.map(i => check(`<b>${fmt(i.verb)}</b> ${fmt(i.text)} <span class="reach">${fmt(i.reach)}</span>`)).join("")).join(""),
 
   resources: b => b.resources.map(r => check(
-    `<b>${fmt(r.verb)}</b> ${ext(r.url, r.name)} <span class="reach">(opens a new site · ${fmt(r.reach)})</span><span class="rdesc">${fmt(r.desc)}</span>`)).join(""),
+    `<b>${fmt(r.verb)}</b> ${ext(r.url, r.name)} <span class="reach">(${fmt(L.opensNew)} · ${fmt(r.reach)})</span><span class="rdesc">${fmt(r.desc)}</span>`)).join(""),
 
   say: b => `<p class="sub">${fmt(L.say)}</p><ul class="say">${b.say.map(s => `<li>${fmt(s.where)}: <q>${fmt(s.words)}</q></li>`).join("")}</ul>`,
 
@@ -72,7 +73,7 @@ const BLOCKS = {
     const id = `find-${ctx.uid()}`;
     return `<div class="find"><p class="find-prompt">${fmt(b.find.prompt)}</p>
       <button type="button" class="pill-btn pill-all find-btn" aria-expanded="false" aria-controls="${id}">${fmt(b.find.button)}</button>
-      <div class="find-reveal" id="${id}" hidden><p>${fmt(b.find.reveal)}</p>${b.find.link ? `<p>${ext(b.find.link.url, b.find.link.name)} <span class="reach">(opens a new site · ${fmt(b.find.link.reach)})</span></p>` : ""}${b.find.src ? sources([b.find.src]) : ""}</div></div>`;
+      <div class="find-reveal" id="${id}" hidden><p>${fmt(b.find.reveal)}</p>${b.find.link ? `<p>${ext(b.find.link.url, b.find.link.name)} <span class="reach">(${fmt(L.opensNew)} · ${fmt(b.find.link.reach)})</span></p>` : ""}${b.find.src ? sources([b.find.src]) : ""}</div></div>`;
   },
 
   /* A short activity. Always offers a version that needs no movement. */
@@ -109,12 +110,12 @@ export function renderBlocks(blocks, ctx) {
 /* One stop: the title (and its short line, if any) while closed; the
    content and the "Next" line inside. Stops along the trail are numbered; parts
    of an exhibit, the Field Guide, and the Bulletin Board are not. */
-export function renderStop({ n, key, title, stop, line = "trail", ctx, aheadLabel = "Next" }) {
+export function renderStop({ n, key, title, stop, line = "trail", ctx, aheadLabel = L.next }) {
   if (!STOP_TYPES.includes(stop.exhibit)) throw new Error("Not a stop type: " + stop.exhibit);
   const rest = stop.exhibit === "rest" ? " rest" : "";
   return `<li class="stop ${line}${rest}" data-stop="${key}">
   ${n == null ? "" : `<span class="marker" aria-hidden="true">${n}</span>`}
-  <details><summary><span class="sum"><h3>${fmt(title)}</h3><span class="toggle"><span class="open-label">Open <span aria-hidden="true">&#9662;</span></span><span class="close-label">Close <span aria-hidden="true">&#9652;</span></span></span></span>${stop.line ? `<span class="sum-line">${fmt(stop.line)}</span>` : ""}</summary>
+  <details><summary><span class="sum"><h3>${fmt(title)}</h3><span class="toggle"><span class="open-label">${fmt(L.open)} <span aria-hidden="true">&#9662;</span></span><span class="close-label">${fmt(L.close)} <span aria-hidden="true">&#9652;</span></span></span></span>${stop.line ? `<span class="sum-line">${fmt(stop.line)}</span>` : ""}</summary>
   <div class="body">
     ${renderBlocks(stop.blocks, ctx)}
     ${stop.exhibit === "rest" ? ctx.notes(key) : ""}

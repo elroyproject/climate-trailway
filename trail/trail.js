@@ -21,7 +21,8 @@ import { addIcons } from "./icons.js";
 addIcons();
 
 const { trailhead, shared, topics, trails, exhibits } = await import("./data/adult/index.js");
-setLabels({ ...shared.sources, say: shared.say, newTab: shared.newTab });
+setLabels({ ...shared.sources, say: shared.say, newTab: shared.newTab, ...shared.ui });
+const UI = shared.ui;
 
 const $ = id => document.getElementById(id);
 /* The trail picked; the exhibit open now; and every exhibit visited, in
@@ -400,13 +401,13 @@ function savePanel(id) {
     <div class="save-row">${canShare ? `<button type="button" class="save-btn" data-go="share">${fmt(S.share)}</button>` : ""}
       <a class="save-btn save-email" href="#">${fmt(S.email)}</a>
       <button type="button" class="save-btn" data-go="copy" data-for="${id}">${fmt(S.copy)}</button></div>
-    <input type="text" readonly class="save-link" id="${id}" aria-label="Link back to this spot" value="">
+    <input type="text" readonly class="save-link" id="${id}" aria-label="${fmt(UI.spotLink)}" value="">
     <p class="save-privacy">${fmt(S.privacy)}</p></div>`;
 }
 
 /* Unnumbered parts, on a white panel, each ending with a "Next" line. */
 const panel = parts => `<ul class="rooms">${parts.map(([key, s, next]) =>
-  renderStop({ n: null, key, title: s.title || TITLES[key], stop: s, line: "room", ctx, aheadLabel: next || "Next" })).join("")}</ul>`;
+  renderStop({ n: null, key, title: s.title || TITLES[key], stop: s, line: "room", ctx, aheadLabel: next || UI.next })).join("")}</ul>`;
 
 /* ---------- The trail: stops 1-4 ---------- */
 
@@ -590,7 +591,7 @@ function planPin(c, built) {
    board there's no guessing: each one is simply listed. */
 function nearPin(k) {
   const N = shared.bulletin.board.near, x = topicOf(k), blocks = exhibits[k].finder.blocks;
-  const finds = blocks.filter(b => b.find && b.find.link).map(b => ({ verb: "Use", name: b.find.link.name, url: b.find.link.url, reach: b.find.link.reach, desc: b.find.reveal, when: b.find.link.when }));
+  const finds = blocks.filter(b => b.find && b.find.link).map(b => ({ verb: UI.use, name: b.find.link.name, url: b.find.link.url, reach: b.find.link.reach, desc: b.find.reveal, when: b.find.link.when }));
   const all = [...blocks.filter(b => b.resources).flatMap(b => b.resources), ...finds];
   const now = all.filter(r => r.when !== "event"), later = all.filter(r => r.when === "event");
   const list = rs => renderBlocks([{ resources: rs }], ctx);
@@ -620,7 +621,7 @@ function finishBody(c, built) {
   const J = shared.bulletin, B = J.board, t = trails[st.trail], G = shared.guide;
   if (!built.length) return `<p class="board-lede">${fmt(B.empty)}</p>
     <p><button type="button" class="pill-btn pill-all next-btn" data-go="place-lodge">${fmt(B.emptyGo)}</button></p>`;
-  const names = built.length === 1 ? exhibitName(topicOf(built[0])) : `${listOf(built.map(k => topicOf(k).name))} Exhibits`;
+  const names = built.length === 1 ? exhibitName(topicOf(built[0])) : `${listOf(built.map(k => topicOf(k).name))} ${UI.exhibits}`;
   const did = {
     trailhead: fill(B.trailhead, c),
     trail: tripTrailLine(),
@@ -727,13 +728,13 @@ function keepsakeHTML() {
     <section><h2>${fmt(G.story)}</h2>${renderBlocks(t.story.blocks, ctx)}</section>
     <section><h2>${fmt(G.helpers)}</h2>${renderBlocks([{ ways: true }], ctx)}</section>
     <footer class="ks-foot"><div class="ks-band" aria-hidden="true">${band}</div>
-      <p>${fmt(G.comeBack)} <a href="${spotUrl()}">${spotUrl()}</a></p><p>${fmt(G.footBrand.replace("{owner}", OWNER.name))} climatetrailway.com</p></footer>`;
+      <p>${fmt(G.comeBack)} <a href="${spotUrl()}">${spotUrl()}</a></p><p>${fmt(G.footBrand.replace("{owner}", OWNER.name))} ${new URL(PROJECTS.trailway.url).host}</p></footer>`;
   /* On paper, a link can't be followed: each one prints its address, and
      the "opens a new site" notes go away. */
   const short = u => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
   return html
     .replace(/<a class="ext" href="([^"]+)"([^>]*)>([\s\S]*?)<\/a>/g, (m, url, rest, inner) => `<a class="ext" href="${url}"${rest}>${inner}</a><span class="ks-url"> ${short(url)}</span>`)
-    .replace(/\(opens a new site · /g, "(");
+    .split(`(${fmt(UI.opensNew)} · `).join("(");
 }
 
 /* The trail line, markers, and "your trail" touches take the picked
@@ -803,16 +804,20 @@ function copyText(text, btn, label) {
 }
 
 /* Print the Field Guide only: it's built fresh, and everything else is
-   hidden while printing. The print window also offers Save as PDF. */
+   hidden while printing. The print window also offers Save as PDF. The
+   page goes back to normal when the browser says printing is finished
+   (afterprint). On phones the print window doesn't pause the page, so a
+   fixed wait could undo the setup before the printout is made. */
 function printGuide() {
   const k = $("keepsake");
   k.innerHTML = keepsakeHTML(); k.hidden = false;
   let style = $("keepsakeStyle");
   if (!style) { style = document.createElement("style"); style.id = "keepsakeStyle"; document.head.appendChild(style); }
   style.textContent = `@media print{${KEEPSAKE_STYLE}${keepsakeColors()}}${keepsakePage().replace(/^/, "@media print{").replace(/$/, "}")}`;
+  const done = () => { document.body.classList.remove("print-guide"); k.hidden = true; };
   document.body.classList.add("print-guide");
-  try { window.print(); } catch (err) { /* blocked in some previews */ }
-  setTimeout(() => { document.body.classList.remove("print-guide"); k.hidden = true; }, 500);
+  window.addEventListener("afterprint", done, { once: true });
+  try { window.print(); } catch (err) { done(); /* blocked in some previews */ }
 }
 
 /* The Field Guide's look: one set of styles for printing and for the
@@ -962,18 +967,33 @@ document.addEventListener("toggle", e => {
    exhibit listed opens. Links saved before the Pavilion's topics changed
    still work: each old key opens the exhibit that took it in. */
 const OLD_KEYS = { wildlife: "land", waste: "goods", shelter: "housing" };
-const [hTrail, hExhibits = ""] = (new URLSearchParams(location.search).get("spot") || location.hash.slice(1)).split("-");
-const k = COLOR_KEYS.find(key => key.toLowerCase() === (hTrail || "").toLowerCase());
-if (k) {
+/* Reads a spot ("green-water,food") into the page's state. Returns the
+   trail's key, or nothing if the spot names no trail. */
+function readSpot(text) {
+  const [hTrail, hExhibits = ""] = (text || "").split("-");
+  const k = COLOR_KEYS.find(key => key.toLowerCase() === (hTrail || "").toLowerCase());
+  if (!k) return null;
   st.trail = k;
   st.visited = [...new Set(hExhibits.split(",").map(s => s.trim().toLowerCase()).map(s => OLD_KEYS[s] || s).filter(topicOf))];
-  if (st.visited.length) st.exhibit = st.visited[st.visited.length - 1];
+  st.exhibit = st.visited.length ? st.visited[st.visited.length - 1] : null;
+  return k;
 }
+const k = readSpot(new URLSearchParams(location.search).get("spot") || location.hash.slice(1));
 render();
 /* Drawn: show the page (index.html starts with class="loading", which
    hides the empty frames so they don't flash before this point). */
 document.documentElement.classList.remove("loading");
 if (k) go(st.exhibit ? $("exhibitOpen") : $("trailStops"));
+
+/* A saved-spot link opened while the Trail is already open in this tab
+   changes only the part after #, so the page isn't reloaded: read the new
+   spot and redraw. The page's own updates to the address don't trigger
+   this (they replace the address without a hashchange). */
+window.addEventListener("hashchange", () => {
+  if (!readSpot(location.hash.slice(1))) return;
+  render();
+  go(st.exhibit ? $("exhibitOpen") : $("trailStops"));
+});
 
 /* Printing the page opens every stop, so the printout carries it all. */
 window.addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => { d.open = true; }));
