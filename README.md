@@ -74,7 +74,7 @@ core and the Trail's own data, so the cards and the Trail always match:
 | `trail/icons.js` | Every icon the Trail and the Cards use, written once |
 | `trail/trail.css` | The Trail's look |
 | `trail/data/adult/` | **All the Trail's words.** One file per trail and per exhibit, plus `shared.js`, `topics.js`, and `trailhead.js`. Adult pack: 9th-grade reading level or lower |
-| `trail/images/` | The share picture, park map art, and site icons |
+| `trail/images/` | `share.jpg`, the picture shown when the site or this repository is shared; and the site icons |
 | `cards/` | The Cards page: `index.html`, `cards.js` (builds every card, the draw, and the print sheet), `cards.css` |
 | `elroy-core.js` | **The one place the code names the core's address** |
 | `index.html` | Forwards climatetrailway.com to /trail/ |
