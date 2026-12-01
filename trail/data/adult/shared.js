@@ -365,6 +365,36 @@ export default {
   /* A lead-in above the words to say, in every finder. */
   say: "Try saying:",
 
+  /* Small words the page itself needs, around the content:
+       open, close    on a closed or open stop
+       next           before the line that says what comes next
+       source(s)      before a block's sources
+       opensNew       beside a resource link, before how far it reaches
+       spotLink       what screen readers hear for the saved-spot address
+       use            before a finder's link, on the Bulletin Board
+       exhibits       after a list of exhibit names ("Food and Water Exhibits") */
+  ui: {
+    open: "Open", close: "Close", next: "Next",
+    source: "Source", sources: "Sources",
+    opensNew: "opens a new site",
+    spotLink: "Link back to this spot",
+    use: "Use", exhibits: "Exhibits"
+  },
+
+  /* The Cards page (cards/), which builds its deck from this pack. In
+     `ask` and `go`, {action}, {topic}, and {color} are filled in from the
+     pair drawn. */
+  cards: {
+    example: "For example",
+    topicHead: "Climate Pavilion · Topic",
+    changing: "What's changing",
+    back: "Community care is climate care.",
+    ask: "You drew **{action}** and **{topic}**. How could you put {action} to work for {topic}, close to home?",
+    answer: "One answer, from the Trail",
+    go: "Open the {color} Trail at the {topic} exhibit",
+    again: "Draw again"
+  },
+
   /* Notes at rest stops and in the Field Guide. Kept with the browser's
      own storage, on this device only, and never sent anywhere. */
   notes: {
