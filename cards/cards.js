@@ -10,15 +10,24 @@
    So a change in the Trail reaches the cards on the next page load.
    ========================================================================== */
 
-import { COLOR_KEYS, getColor, OWNER, renderSiteFoot } from "../elroy-core.js";
+import { COLOR_KEYS, getColor, OWNER, PROJECTS, renderSiteFoot } from "../elroy-core.js";
 import { addIcons } from "../trail/icons.js";
 
 addIcons();
-import { topics, trails, exhibits } from "../trail/data/adult/index.js";
+import { topics, trails, exhibits, shared } from "../trail/data/adult/index.js";
+
+/* The cards' own words, from the Trail's shared.js. */
+const W = shared.cards;
+
+/* An address without "https://" or a closing slash, as printed on a card:
+   https://climatetrailway.com/trail/ -> climatetrailway.com/trail */
+const shortUrl = url => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
   .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+/* Text with **bold**, as in the Trail's data. */
+const bold = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
 
 /* ---------- The cards' content ---------- */
 
@@ -50,7 +59,7 @@ function actionCard(a, tag = "p") {
   <div class="card-body">
     <${tag} class="card-name">${esc(a.word)}</${tag}>
     <p class="card-line">${esc(a.phrase)}</p>
-    <div class="card-box"><p class="box-label">For example</p><p>${esc(a.example)}</p></div>
+    <div class="card-box"><p class="box-label">${esc(W.example)}</p><p>${esc(a.example)}</p></div>
     <p class="card-foot">${OWNER.name}</p>
   </div>
 </div>`;
@@ -59,11 +68,11 @@ function actionCard(a, tag = "p") {
 function topicCard(t, tag = "p") {
   const icon = size => `<svg class="${size}" aria-hidden="true"><use href="#${t.icon}"/></svg>`;
   return `<div class="card topic">
-  <div class="card-head"><p>Climate Pavilion · Topic</p>${icon("head-icon")}</div>
+  <div class="card-head"><p>${esc(W.topicHead)}</p>${icon("head-icon")}</div>
   <div class="card-body">
     ${icon("topic-icon")}
     <${tag} class="card-name">${esc(t.name)}</${tag}>
-    <div class="card-box"><p class="box-label">What's changing</p><p>${esc(t.teaser)}</p></div>
+    <div class="card-box"><p class="box-label">${esc(W.changing)}</p><p>${esc(t.teaser)}</p></div>
     <p class="card-foot">Source: Fifth National Climate Assessment, ${chapters(t.src)}, 2023</p>
   </div>
 </div>`;
@@ -75,8 +84,8 @@ function backCard() {
   return `<div class="card back">
   <p class="back-name">${OWNER.name}</p>
   ${BARS}
-  <p class="back-line">Community care is climate care.</p>
-  <p class="back-url">climatetrailway.com/trail</p>
+  <p class="back-line">${esc(W.back)}</p>
+  <p class="back-url">${shortUrl(PROJECTS.trailway.url)}</p>
 </div>`;
 }
 
@@ -126,11 +135,12 @@ function draw() {
     turn(true);
     const idea = exhibits[t.key].work[a.color][a.word];
     const link = `/trail/#${a.color.toLowerCase()}-${t.key}`;
-    $("idea").innerHTML = `<p class="idea-ask">You drew <strong>${esc(a.word)}</strong> and <strong>${esc(t.name)}</strong>. How could you put ${esc(a.word)} to work for ${esc(t.name)}, close to home?</p>
-<p class="idea-label">One answer, from the Trail</p>
+    const fill = s => s.replace(/\{action\}/g, a.word).replace(/\{topic\}/g, t.name).replace(/\{color\}/g, a.color);
+    $("idea").innerHTML = `<p class="idea-ask">${bold(fill(W.ask))}</p>
+<p class="idea-label">${esc(W.answer)}</p>
 <p class="idea-text">${esc(idea)}</p>
-<p><a href="${link}">Open the ${esc(a.color)} Trail at the ${esc(t.name)} exhibit</a></p>`;
-    $("drawBtn").textContent = "Draw again";
+<p><a href="${link}">${esc(fill(W.go))}</a></p>`;
+    $("drawBtn").textContent = W.again;
     busy = false;
   };
 
